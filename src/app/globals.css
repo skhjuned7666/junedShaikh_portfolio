@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --parchment: #e8e0d4;
+  --cream: #f7f2ea;
+  --ink: #2c2824;
+
+  /* rare aesthetic palette */
+  --rust: #9c4b44;
+  --clay: #b87d62;
+  --marigold: #c9a66b;
+  --celadon: #7d9b8a;
+  --dusty-mauve: #a67b7b;
+  --moss: #7a8f6e;
+  --blush: #dfc4b8;
+  --ochre: #c4956a;
+  --wheat: #e5d4bc;
+  --deep-moss: #4d5c47;
+
+  /* mapped tokens (keep class names stable) */
+  --sand: var(--parchment);
+  --tomato: var(--rust);
+  --mustard: var(--marigold);
+  --sage: var(--celadon);
+  --terracotta: var(--dusty-mauve);
+  --lime: var(--moss);
+  --peach: var(--blush);
+  --rose: var(--ochre);
+
+  --background: var(--parchment);
+  --foreground: var(--ink);
+  --border-color: rgba(44, 40, 36, 0.55);
 }
 
 @theme inline {
+  --color-parchment: var(--parchment);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-rust: var(--rust);
+  --color-clay: var(--clay);
+  --color-marigold: var(--marigold);
+  --color-celadon: var(--celadon);
+  --color-dusty-mauve: var(--dusty-mauve);
+  --color-moss: var(--moss);
+  --color-blush: var(--blush);
+  --color-ochre: var(--ochre);
+  --color-wheat: var(--wheat);
+  --color-deep-moss: var(--deep-moss);
+  --color-tomato: var(--tomato);
+  --color-mustard: var(--mustard);
+  --color-sage: var(--sage);
+  --color-terracotta: var(--terracotta);
+  --color-lime: var(--lime);
+  --color-peach: var(--peach);
+  --color-rose: var(--rose);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space);
+  --font-display: var(--font-archivo);
+  --font-mono: var(--font-jetbrains);
+  --border-width-3: 1.5px;
+  --border-width-2: 1px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space), system-ui, sans-serif;
+}
+
+.box {
+  border: 1.5px solid var(--border-color);
+  box-shadow: 4px 4px 0 rgba(44, 40, 36, 0.18);
+}
+
+.box-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.box-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(44, 40, 36, 0.22);
+}
+
+.box-hover:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(44, 40, 36, 0.15);
+}
+
+.btn-primary {
+  border: 1.5px solid var(--border-color);
+  background: var(--rust);
+  color: var(--cream);
+  box-shadow: 3px 3px 0 rgba(44, 40, 36, 0.2);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--clay);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(44, 40, 36, 0.25);
+}
+
+.btn-secondary {
+  border: 1.5px solid var(--border-color);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 rgba(44, 40, 36, 0.18);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--wheat);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(44, 40, 36, 0.22);
+}
+
+.input-box {
+  border: 1.5px solid var(--border-color);
+  background: var(--cream);
+  box-shadow: 2px 2px 0 rgba(44, 40, 36, 0.12);
+  outline: none;
+}
+
+.input-box:focus {
+  box-shadow: 3px 3px 0 rgba(156, 75, 68, 0.25);
+  border-color: var(--rust);
+}
+
+::selection {
+  background: var(--wheat);
+  color: var(--ink);
+}
+
+.image-frame {
+  border: 1.5px solid var(--border-color);
+  box-shadow: 5px 5px 0 rgba(44, 40, 36, 0.18);
+  overflow: hidden;
+}
+
+.bento-grid {
+  display: grid;
+  gap: 0;
+  border: 1.5px solid var(--border-color);
+  box-shadow: 5px 5px 0 rgba(44, 40, 36, 0.18);
+}
+
+.bento-cell {
+  border: 1px solid var(--border-color);
+}
+
+.border-ink {
+  border-color: var(--border-color);
 }
